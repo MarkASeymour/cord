@@ -70,6 +70,12 @@ If you `/pair` a blob whose key matches a contact you previously rejected, cord 
 
 Contacts persist at `<config_dir>/contacts` with 0600 file mode.
 
+## Post quantum session keys
+
+Every connection runs a hybrid handshake: the Noise X25519 exchange plus an ephemeral ML-KEM-768 (FIPS 203) exchange, and the session keys depend on both. Traffic recorded today stays confidential even against a future quantum computer, unless ML-KEM and X25519 are both broken. Identities and pairing are unchanged, so existing contacts stay verified.
+
+Both peers must run a cord build with the hybrid handshake. Against an older build the connection fails with `handshake rejected: peer runs an incompatible cord version, or the handshake was tampered with`; cord never falls back to classical keys. Identity authentication (the onion address and Noise static key) is still classical.
+
 ## Messaging
 
 Once two cord users have paired and verified each other, the `/msg` command sends UTF-8 text over the open Noise channel.
